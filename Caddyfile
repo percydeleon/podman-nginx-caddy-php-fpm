@@ -1,0 +1,11 @@
+# Caddyfile
+# This file configures the Caddy reverse proxy.
+
+# Define the site address. Caddy will automatically provision a
+# locally-trusted TLS certificate for this address.
+nginx.localhost {
+    # Reverse proxy all requests to the 'nginx' service on port 80.
+    # Caddy uses the service name for service discovery on the shared network.
+    reverse_proxy nginx:80
+}
+

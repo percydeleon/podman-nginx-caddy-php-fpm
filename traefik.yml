@@ -1,0 +1,31 @@
+# traefik.yml
+# Static configuration for the Traefik reverse proxy.
+
+# Enable the API and the dashboard (for debugging and viewing configuration).
+# The dashboard will be available on port 8080.
+api:
+  insecure: true
+  dashboard: true
+
+# Define the network entrypoints for incoming traffic.
+entryPoints:
+  # Unsecured entrypoint on port 80 (HTTP).
+  web:
+    address: ":80"
+  # Secured entrypoint on port 443 (HTTPS).
+  websecure:
+    address: ":443"
+
+# Configure the providers. Providers are how Traefik discovers services.
+providers:
+  # Use the "docker" provider, which is compatible with the Podman socket.
+  docker:
+    # Path to the socket file inside the container.
+    endpoint: "unix:///var/run/docker.sock"
+    # Do not expose all containers by default. Only expose those with 'traefik.enable=true'.
+    exposedByDefault: false
+
+# Set the log level.
+log:
+  level: INFO
+
